@@ -55,6 +55,53 @@ def mmsn(lambda_, mi, servidores, n, custo_espera, custo_servico):
     if custo_espera < 0 or custo_servico < 0:
         return {"Erro": "Custos devem ser maiores ou iguais a 0"}
 
+    # Funciona para os slides:
+    # Cálculo dos parâmetros do modelo M/M/s>1/N
+    rho = lambda_ / mi
+
+    soma1 = 0.0
+    for k in range(min(servidores, n + 1)):
+        termo = (math.factorial(n) /
+                (math.factorial(n - k) * math.factorial(k))) * (rho ** k)
+        soma1 += termo
+
+    soma2 = 0.0
+    for k in range(servidores, n + 1):
+        termo = (math.factorial(n) /
+                (math.factorial(n - k) *
+                math.factorial(servidores) *
+                (servidores ** (k - servidores)))) * (rho ** k)
+        soma2 += termo
+
+    P0 = 1 / (soma1 + soma2)
+
+    probabilidades = []
+    for k in range(n + 1):
+        if k <= servidores:
+            Pk = (math.factorial(n) /
+                (math.factorial(n - k) * math.factorial(k))) * (rho ** k) * P0
+        else:
+            Pk = (math.factorial(n) /
+                (math.factorial(n - k) * math.factorial(servidores) *
+                (servidores ** (k - servidores)))) * (rho ** k) * P0
+        probabilidades.append(Pk)
+
+    L = sum(i * probabilidades[i] for i in range(n + 1))
+
+    Lq = L - rho * (n - L)
+
+    lambda_barra = lambda_ * (n - L)
+
+    W = L / lambda_barra if lambda_barra > 0 else 0
+
+    Wq = Lq / lambda_barra if lambda_barra > 0 else 0
+
+    probabilidades_formatadas = {f"{i}": probabilidades[i] for i in range(n+1)}
+
+    custo_total = custo_espera * L + custo_servico * servidores
+
+    '''
+    # Funciona para a lista:
     # Cálculo dos parâmetros do modelo M/M/s>1/N
     rho = (n * lambda_) / (servidores * mi)
 
@@ -112,12 +159,11 @@ def mmsn(lambda_, mi, servidores, n, custo_espera, custo_servico):
         W = 0.0
         Wq = 0.0
 
-    custo_total = custo_espera * L + custo_servico * servidores
+    custo_total = custo_espera * L + custo_servico * servidores'''
 
     # Retorno dos resultados em um dicionário
     resultados = {
-        "Taxa de Ocupação (ρ)": rho,
-        "\nLista de probabilidades de clientes no sistema": probabilidades_formatadas,
+        "Lista de probabilidades de clientes no sistema": probabilidades_formatadas,
         "\nNúmero médio de clientes no sistema (L)": L,
         "\nNúmero médio de clientes na fila (Lq)": Lq,
         "\nTempo médio gasto no sistema (W)": W,

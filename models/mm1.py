@@ -40,8 +40,10 @@ def arredondar(valor, casas=6):
 # Função principal do modelo M/M/1
 def mm1(lambda_, mi, tempo_w, tempo_wq, n, r):
     # Validação dos parâmetros de entrada
-    if mi <= lambda_:
-        return {"Erro": "Taxa de atendimento (µ) deve ser maior que a taxa de chegada (λ)"}
+    if lambda_ <= 0:
+        return {"Erro": "λ deve ser maior que 0"}
+    if mi <= 0:
+        return {"Erro": "µ deve ser maior que 0"}
     if n < 0 or r < 0:
         return {"Erro": "Números de clientes (n) e (r) devem ser maiores ou iguais a zero"}
     if tempo_w < 0 or tempo_wq < 0:

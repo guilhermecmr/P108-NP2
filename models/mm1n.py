@@ -1,4 +1,5 @@
 from .base_model import ModeloFila, Parametro
+import math
 
 '''
 -Script responsável pelos cálculos do modelo M/M/1/N
@@ -41,6 +42,43 @@ def mm1n(lambda_, mi, n, custo_espera, custo_servico):
     if custo_espera < 0 or custo_servico < 0:
         return {"Erro": "Custos devem ser maiores ou iguais a 0"}
 
+    # Funciona para os slides:
+    # Cálculo dos parâmetros do modelo M/M/1/N
+    N = n  
+
+    rho = lambda_ / mi
+    soma = 0.0
+    for k in range(N + 1):
+        coef = math.factorial(N) / math.factorial(N - k)
+        soma += coef * (rho ** k)
+    P0 = 1.0 / soma
+
+    probabilidades = []
+    for k in range(N + 1):
+        coef = math.factorial(N) / math.factorial(N - k)
+        Pk = coef * (rho ** k) * P0
+        probabilidades.append(Pk)
+
+    probabilidades_formatadas = {
+        f"{i}": probabilidades[i] for i in range(N + 1)
+    }
+
+    Lq = N - ((lambda_ + mi) / lambda_) * (1 - P0)
+    L = N - (mi / lambda_) * (1 - P0)
+
+    lambda_efetiva = lambda_ * (N - L)
+
+    if lambda_efetiva > 0:
+        W = L / lambda_efetiva
+        Wq = Lq / lambda_efetiva
+    else:
+        W = 0.0
+        Wq = 0.0
+
+    custo_total = custo_espera * L + custo_servico * (1 - P0)
+
+    '''
+    # Funciona para a lista:
     # Cálculo dos parâmetros do modelo M/M/1/N
     probabilidades = [1.0]
     soma_norm = 1.0
@@ -73,6 +111,7 @@ def mm1n(lambda_, mi, n, custo_espera, custo_servico):
     }
 
     custo_total = custo_espera * L + custo_servico * (1 - probabilidades[0]) # Considerando apenas o periodo de atividade do servidor
+    '''
 
     # Resultados do modelo
     resultados = {

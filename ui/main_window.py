@@ -1,5 +1,6 @@
 import tkinter as tk
 from tkinter import ttk, messagebox
+import tkinter.font as tkfont
 
 from models.mm1 import MM1Modelo
 from models.mms import MMSModelo
@@ -17,6 +18,9 @@ class JanelaPrincipal(tk.Tk):
         super().__init__()
         self.title("Modelos de Filas")
         self.geometry("900x600")
+        self.font_size = 10
+        self.font_ui = tkfont.Font(size=self.font_size)
+        self.font_result = tkfont.Font(size=self.font_size)
 
         self.modelos = {
             "M/M/1": (MM1Modelo(), False),
@@ -36,7 +40,7 @@ class JanelaPrincipal(tk.Tk):
         self.frame_topo = tk.Frame(self)
         self.frame_topo.pack(fill="x", padx=10, pady=10)
 
-        tk.Label(self.frame_topo, text="Modelo:").pack(side="left")
+        tk.Label(self.frame_topo, text="Modelo:", font=self.font_ui).pack(side="left")
 
         self.var_modelo = tk.StringVar()
         self.combo_modelo = ttk.Combobox(
@@ -52,17 +56,57 @@ class JanelaPrincipal(tk.Tk):
         self.frame_centro = tk.Frame(self)
         self.frame_centro.pack(fill="both", expand=True, padx=10, pady=10)
 
-        self.frame_entradas = tk.LabelFrame(self.frame_centro, text="Parâmetros")
+        self.frame_entradas = tk.LabelFrame(self.frame_centro, text="Parâmetros", font=self.font_ui)
         self.frame_entradas.pack(side="left", fill="both", expand=True, padx=(0, 5))
 
-        self.frame_resultados = tk.LabelFrame(self.frame_centro, text="Resultados")
+        self.frame_resultados = tk.LabelFrame(self.frame_centro, text="Resultados", font=self.font_ui)
         self.frame_resultados.pack(side="right", fill="both", expand=True, padx=(5, 0))
 
-        self.text_resultados = tk.Text(self.frame_resultados, wrap="word", state="disabled")
+        self.text_resultados = tk.Text(self.frame_resultados, wrap="word", state="disabled",
+            font=self.font_result,)
         self.text_resultados.pack(fill="both", expand=True, padx=5, pady=5)
 
-        self.botao_calcular = tk.Button(self, text="Calcular", command=self.calcular_modelo)
-        self.botao_calcular.pack(pady=(0, 10))
+        self.font_size = 10
+        self.text_resultados.configure(font=self.font_result)
+
+        self.frame_bottom = tk.Frame(self)
+        self.frame_bottom.pack(side="bottom", fill="x", pady=(0, 10), padx=10)
+
+        self.spacer_left = tk.Frame(self.frame_bottom)
+        self.spacer_left.pack(side="left", expand=True)
+
+        self.botao_calcular = tk.Button(
+            self.frame_bottom,
+            text="Calcular",
+            command=self.calcular_modelo,
+            font=self.font_ui,
+        )
+        self.botao_calcular.pack(side="left")
+
+        self.spacer_left = tk.Frame(self.frame_bottom)
+        self.spacer_left.pack(side="left", expand=True)
+
+        # Frame dos botões de zoom (encostados à direita)
+        self.frame_zoom = tk.Frame(self.frame_bottom)
+        self.frame_zoom.pack(side="right")
+
+        self.botao_zoom_mais = tk.Button(
+            self.frame_zoom,
+            text="+",
+            width=3,
+            command=lambda: self.ajustar_fonte(1),
+            font=self.font_ui,
+        )
+        self.botao_zoom_mais.pack(side="left", padx=2)
+
+        self.botao_zoom_menos = tk.Button(
+            self.frame_zoom,
+            text="-",
+            width=3,
+            command=lambda: self.ajustar_fonte(-1),
+            font=self.font_ui,
+        )
+        self.botao_zoom_menos.pack(side="left", padx=2)
 
         self.entradas_parametros = {}
         self.entrada_num_classes = None
@@ -95,8 +139,8 @@ class JanelaPrincipal(tk.Tk):
                 frame_linha = tk.Frame(self.frame_entradas)
                 frame_linha.pack(fill="x", padx=5, pady=2)
 
-                tk.Label(frame_linha, text=parametro.rotulo, anchor="w", width=30).pack(side="left")
-                entrada = tk.Entry(frame_linha)
+                tk.Label(frame_linha, text=parametro.rotulo, anchor="w", width=30, font=self.font_ui).pack(side="left")
+                entrada = tk.Entry(frame_linha, font=self.font_ui)
                 entrada.pack(side="left", fill="x", expand=True)
                 if parametro.valor_padrao not in (None, ""):
                     entrada.insert(0, str(parametro.valor_padrao))
@@ -107,28 +151,29 @@ class JanelaPrincipal(tk.Tk):
 
             frame_mi = tk.Frame(frame_geral)
             frame_mi.pack(fill="x", pady=2)
-            tk.Label(frame_mi, text="Taxa de serviço (µ)", width=30, anchor="w").pack(side="left")
-            entrada_mi = tk.Entry(frame_mi)
+            tk.Label(frame_mi, text="Taxa de serviço (µ)", width=30, anchor="w", font=self.font_ui).pack(side="left")
+            entrada_mi = tk.Entry(frame_mi, font=self.font_ui)
             entrada_mi.pack(side="left", fill="x", expand=True)
             self.entradas_parametros["mi"] = entrada_mi
 
             frame_s = tk.Frame(frame_geral)
             frame_s.pack(fill="x", pady=2)
-            tk.Label(frame_s, text="Número de servidores (s)", width=30, anchor="w").pack(side="left")
-            entrada_s = tk.Entry(frame_s)
+            tk.Label(frame_s, text="Número de servidores (s)", width=30, anchor="w", font=self.font_ui).pack(side="left")
+            entrada_s = tk.Entry(frame_s, font=self.font_ui)
             entrada_s.pack(side="left", fill="x", expand=True)
             self.entradas_parametros["servidores"] = entrada_s
 
             frame_nclasses = tk.Frame(frame_geral)
             frame_nclasses.pack(fill="x", pady=2)
-            tk.Label(frame_nclasses, text="Número de classes", width=30, anchor="w").pack(side="left")
-            self.entrada_num_classes = tk.Entry(frame_nclasses)
+            tk.Label(frame_nclasses, text="Número de classes", width=30, anchor="w", font=self.font_ui).pack(side="left")
+            self.entrada_num_classes = tk.Entry(frame_nclasses, font=self.font_ui)
             self.entrada_num_classes.pack(side="left", fill="x", expand=True)
 
             botao_definir = tk.Button(
                 frame_geral,
                 text="Definir classes",
                 command=self.definir_classes,
+                font=self.font_ui,
             )
             botao_definir.pack(pady=5)
 
@@ -156,8 +201,8 @@ class JanelaPrincipal(tk.Tk):
             frame_linha = tk.Frame(self.frame_classes)
             frame_linha.pack(fill="x", padx=5, pady=2)
 
-            tk.Label(frame_linha, text=f"Classe {i+1} - λ{i+1}", width=20, anchor="w").pack(side="left")
-            entrada = tk.Entry(frame_linha)
+            tk.Label(frame_linha, text=f"Classe {i+1} - λ{i+1}", width=20, anchor="w", font=self.font_ui).pack(side="left")
+            entrada = tk.Entry(frame_linha, font=self.font_ui)
             entrada.pack(side="left", fill="x", expand=True)
             self.entradas_classes.append(entrada)
 
@@ -171,6 +216,8 @@ class JanelaPrincipal(tk.Tk):
                 dados = {}
                 for parametro in self.modelo_atual.parametros_entrada():
                     valor_str = self.entradas_parametros[parametro.nome].get()
+                    if valor_str == "":
+                        valor_str = "0"
                     dados[parametro.nome] = valor_str
                 resultado = self.modelo_atual.calcular(**dados)
             else:
@@ -180,8 +227,10 @@ class JanelaPrincipal(tk.Tk):
 
                 taxas = []
                 for entrada in self.entradas_classes:
-                    valor = float(entrada.get())
-                    taxas.append(valor)
+                    valor = entrada.get().strip()
+                    if valor == "":
+                        valor = "0"
+                    taxas.append(float(valor))
 
                 mi = float(self.entradas_parametros["mi"].get())
                 servidores = int(self.entradas_parametros["servidores"].get())
@@ -198,6 +247,15 @@ class JanelaPrincipal(tk.Tk):
         except Exception as e:
             messagebox.showerror("Erro", f"Ocorreu um erro ao calcular:\n{e}")
 
+    def ajustar_fonte(self, delta):
+        nova = max(8, min(22, self.font_size + delta))
+        if nova == self.font_size:
+            return
+
+        self.font_size = nova
+        self.font_ui.configure(size=self.font_size)
+        self.font_result.configure(size=self.font_size)
+    
     def mostrar_resultados(self, resultado):
         self.text_resultados.configure(state="normal")
         self.text_resultados.delete("1.0", tk.END)

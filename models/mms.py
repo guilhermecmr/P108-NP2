@@ -42,9 +42,7 @@ def arredondar(valor, casas=6):
 # Função principal do modelo M/M/s>1
 def mms(lambda_, mi, servidores, tempo_w, tempo_wq, n, r):
     # Validação dos parâmetros de entrada
-    if mi * servidores <= lambda_:
-        return {"Erro": "λ deve ser menor que s * µ"}
-    if lambda_ < 0:
+    if lambda_ <= 0:
         return {"Erro": "λ deve ser maior que 0"}
     if mi <= 0:
         return {"Erro": "µ deve ser maior que 0"}

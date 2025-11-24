@@ -1,8 +1,7 @@
 # Modelos de Filas (Queueing Models)
 
-Aplicativo em Python para estudar e simular modelos de filas clássicos.
-A interface permite escolher o modelo, informar os parâmetros e visualizar as principais medidas
-de desempenho como L, Lq, W, Wq, ρ e probabilidades.
+Aplicativo em Python para estudar e simular modelos clássicos de filas.  
+A interface permite escolher o modelo, informar parâmetros e visualizar as principais medidas de desempenho, como **L, Lq, W, Wq, ρ** e probabilidades.
 
 ## Modelos Implementados
 - M/M/1
@@ -14,14 +13,14 @@ de desempenho como L, Lq, W, Wq, ρ e probabilidades.
 - M/G/1
 - Modelos com prioridade (com ou sem interrupção)
 
-Todos os modelos estão organizados modularmente em arquivos
-separados dentro da pasta `modelos/`.
+Todos os modelos estão organizados modularmente em arquivos separados dentro da pasta `modelos/`.
 
 ## Requisitos
 - Python 3.10+
-- Apenas bibliotecas da biblioteca padrão (stdlib), incluindo tkinter para interface gráfica.
+- Apenas bibliotecas da biblioteca padrão (stdlib), incluindo `tkinter` para interface gráfica.
 
-## Estrutura Geral
+## Estrutura Geral do Projeto
+```
 .
 ├── base_model.py
 ├── modelos/
@@ -36,20 +35,20 @@ separados dentro da pasta `modelos/`.
 │   └── prioridade_sem_interrupcao.py
 ├── main.py
 └── README.md
+```
 
 ## Como Executar
-1. Instale Python 3.10+
+1. Instale Python 3.10+  
 2. (Opcional) Crie um ambiente virtual:
-   ```
+   ```bash
    python -m venv venv
    ```
-3. Execute:
-   ```
+3. Execute o programa:
+   ```bash
    python main.py
    ```
 
-A interface abrirá permitindo escolher o modelo, inserir parâmetros e calcular as métricas.
+A interface será aberta, permitindo escolher o modelo, inserir parâmetros e calcular as métricas.
 
 ## Como Adicionar Novos Modelos
-Crie um novo arquivo em `modelos/`, implemente a função de cálculo e uma classe que herda de
-`ModeloFila`, seguindo o padrão dos outros modelos.
+Crie um novo arquivo dentro de `modelos/`, implemente a função de cálculo e uma classe que herda de `ModeloFila`, seguindo o padrão dos modelos existentes.
